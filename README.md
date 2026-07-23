@@ -6,33 +6,29 @@ A collection of personal AI coding agent skills following the [agentskills.io](h
 
 - **[`git-commit`](skills/git-commit/SKILL.md)**: Conventional Commit message generation, diff analysis, and intelligent staging rules.
 
-## Supported Coding Agents
+## Installation (Recommended)
 
-Works with any AI agent that reads local skill folders or `SKILL.md` specifications:
-- **Antigravity / Gemini CLI** (`~/.gemini/config/skills/`)
-- **Claude Code** (`~/.claude/skills/`)
-- **Cursor / Custom Agents** (via local or project skills directory)
-
-## Installation
-
-Symlink or copy a skill folder into your coding agent's skills directory:
+Install any skill directly into your AI coding agent (Cursor, Claude Code, Gemini CLI, etc.) using the `skills` CLI:
 
 ```bash
-# Example: Symlink git-commit for Gemini / Antigravity
-ln -s "$(pwd)/skills/git-commit" ~/.gemini/config/skills/git-commit
+# Install all skills from this repository
+npx skills add ShadyXV/skills
 
-# Example: Symlink git-commit for Claude Code
-ln -s "$(pwd)/skills/git-commit" ~/.claude/skills/git-commit
+# Install a specific skill (e.g. git-commit)
+npx skills add ShadyXV/skills@git-commit
 ```
 
-*(Optional: Run `./install.sh` to automatically symlink skills).*
+### Manual Installation
+If you prefer to clone the repository locally:
+```bash
+git clone git@github.com:ShadyXV/skills.git ~/.agent-skills
+cd ~/.agent-skills
+./install.sh
+```
 
 ## Updating Skills
 
-Skills are plain Markdown files—**no build or compilation step is required**.
+- **CLI Installed**: Re-run `npx skills add ShadyXV/skills` to pull the latest version from GitHub.
+- **Manual Installed**: Run `git pull` inside `~/.agent-skills`.
 
-If you installed using symlinks, simply pull updates:
-```bash
-git pull
-```
-Your agents will instantly use the updated skill instructions.
+*(No build or compilation step is required).*
