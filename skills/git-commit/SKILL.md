@@ -66,7 +66,7 @@ git status --porcelain
 
 ### 2. Stage Files (if needed)
 
-If changes span multiple files or modules, evaluate if they should be split into separate, logical commits. Stage and commit related files sequentially rather than forcing everything into a single commit.
+If changes span multiple files or modules, evaluate if they should be split into separate, logical commits. Stage and commit related files sequentially rather than forcing everything into a single commit. Group commits by functional intent and feature context, not directory boundaries—combine files across folders if they belong to the same feature, but split independent tasks or unrelated subprojects into separate sequential commits.
 
 ```bash
 # Stage specific files for a logical section
@@ -114,6 +114,7 @@ EOF
 - Imperative mood: "fix bug" not "fixes bug"
 - Reference issues: `Closes #123`, `Refs #456`
 - Keep description under 72 characters
+- NEVER run a blanket `git add .` or `git add -A`; explicitly evaluate and stage only the specific files relevant to the active logical change.
 
 ## Git Safety Protocol
 
@@ -122,3 +123,4 @@ EOF
 - NEVER skip hooks (--no-verify) unless user asks
 - NEVER force push to main/master
 - If commit fails due to hooks, fix and create NEW commit (don't amend)
+
