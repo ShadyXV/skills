@@ -21,7 +21,7 @@ date: 2026-07-11
 type: gotcha
 domains: [watchos, expo]
 tags: [xcassets, avfoundation, apple-targets, resources]
-project: meditation-app
+project: watch-app
 status: resolved
 symptom: "Bundle.main.url(forResource:) returns nil for an mp3 that is clearly in the watch target folder"
 dead_ends:
@@ -102,7 +102,7 @@ date: 2026-07-10
 type: learning
 domains: [ios, expo, native-modules]
 tags: [autolinking, cocoapods, podspec]
-project: meditation-app
+project: watch-app
 status: resolved
 symptom: "Cannot find native module 'X' at runtime despite the Swift file existing under modules/"
 ---
@@ -155,7 +155,7 @@ date: 2026-07-09
 type: decision
 domains: [ios, build]
 tags: [deployment-target, cocoapods]
-project: meditation-app
+project: watch-app
 status: resolved
 symptom: "CocoaPods could not find compatible versions for pod requiring a higher minimum deployment target"
 ---
