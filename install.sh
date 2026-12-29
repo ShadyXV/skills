@@ -31,7 +31,7 @@ usage() {
     echo "Examples:"
     echo "  ./install.sh                                 # Symlinks all skills to ~/.gemini/config/skills"
     echo "  ./install.sh -a claude                       # Symlinks all skills to ~/.claude/skills"
-    echo "  ./install.sh -s commit -m copy               # Copies 'commit' skill to ~/.gemini/config/skills"
+    echo "  ./install.sh -s git-commit -m copy           # Copies 'git-commit' skill to ~/.gemini/config/skills"
     echo "  ./install.sh -a custom -d ~/.myagent/skills  # Symlinks all skills to custom path"
     exit 0
 }
