@@ -1,6 +1,21 @@
-# What the runs have shown
+# Models
 
-Seen means: in the runs below. Everything else is a guess and says so.
+## Which model is which level
+As of 2026-12-29, from the makers' own model pages. The skill's texts name levels only; when models change, change this table and its date.
+
+| Level | For | Claude | GPT | Gemini |
+|---|---|---|---|---|
+| **strong** | planning, judging, reviewing, design | Opus 5.6 (`opus`) | GPT-6.3 Astra (`gpt-6.3-astra`) | Gemini Carbon (`gemini-4-carbon`) |
+| **middle** | building a specified plan, testing, checking | Sonnet 5.6 (`sonnet`) | GPT-6.2 Sol (`gpt-6.2-sol`) | Gemini Neon (`gemini-4-neon`) |
+| **small** | finding places, one exact question | Haiku 5.5 (`haiku`) | GPT-6 Luna (`gpt-6-luna`) | Gemini Helium (`gemini-helium`) |
+
+- Effort (thinking level) is `low`, `medium` or `high`. What lies above, and models dearer than *strong* (Claude Fable), only when the user names them.
+- The columns for GPT and Gemini follow what their makers say the models are for; apart from the results in this file nobody has compared them.
+- A maker or tool not in the table: its best model for hard work is *strong*, its everyday model *middle*, its cheap fast one *small*. Only one model to be had: all roles run on it, still each in a context of its own.
+
+## What the runs have shown
+
+Seen means: in the runs below. Everything else is a guess and says so. The finder was Gemini Neon each time where one is named, a *middle* model in today's table; no *strong* one has been tried as finder yet.
 
 | Run | Finder | Brief | Aspect | Claims | Confirmed | Partly | Refuted | Rated too high by the finder | Cost |
 |---|---|---|---|---|---|---|---|---|---|

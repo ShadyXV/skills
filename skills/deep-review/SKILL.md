@@ -1,6 +1,7 @@
 ---
 name: deep-review
-description: Hardens code: reviews an area or a range of recent changes in depth with separate roles (map, find, check), one kind of question at a time, using any model family for finding (Claude, Gemini, GPT …), each role with cheap helpers. Produces one list of checked, rated findings that other agents can work off, and what the run cost. Use when the user asks for a deep review, audit or bug hunt of an area, wants another model to review code, or says "/deep-review". Not for improving a design: that is a pass of its own, later.
+description: 'Hardens code: reviews an area or a range of recent changes in depth with separate roles (map, find, check), one kind of question at a time, using any model family for finding (Claude, Gemini, GPT …), each role with cheap helpers. Produces one list of checked, rated findings that other agents can work off, and what the run cost. Use when the user asks for a deep review, audit or bug hunt of an area, wants another model to review code, or says "review this again, deeper" or "/deep-review". For one fresh change an ordinary code review is enough. Not for improving a design: that is a pass of its own, later.'
+license: MIT
 ---
 
 # Deep review
@@ -9,17 +10,21 @@ A review asks one thing: **does the code, as it stands, do what it is supposed t
 
 Separate roles, never in the same agent:
 
-| Role | Does | Doesn't | Model |
+| Role | Does | Doesn't | Level |
 |---|---|---|---|
-| **Map** | writes down what the code relies on and what makes that true | judge, name faults | mid-size |
-| **Find** | makes a plan of its own, explores, writes what goes wrong, when and where | rate, disprove itself, repair | the strongest one the user picked |
-| **Check** | follows every claim to its end, tries it, rates it; hands on what it can't settle | look for new things (what it stumbles on is marked as its own) | mid-size, another family than the finder where possible |
+| **Map** | writes down what the code relies on and what makes that true | judge, name faults | middle |
+| **Find** | makes a plan of its own, explores, writes what goes wrong, when and where | rate, disprove itself, repair | strong, or the model the user picked |
+| **Check** | follows every claim to its end, tries it, rates it; hands on what it can't settle | look for new things (what it stumbles on is marked as its own) | middle, another maker than the finder where possible |
 | **Decide** | settles only what the checker handed on | check the rest again | strong; only if something was handed on |
+
+[MODELS.md](MODELS.md) says which model is *strong*, *middle* or *small* today, and what each has shown in this work.
 
 A finder's context is for finding. Whoever checks starts fresh.
 
+**You can't start other agents?** One role after the other, each in a new session that gets only the files it needs. Not possible either: do them yourself in this order, write each result down before the next, and say in the report that finder and checker were the same.
+
 ## Helpers
-Finder and checker may start cheap helpers, side by side, when they think it is worth it.
+Finder and checker may start cheap helpers (*small*), side by side, when they think it is worth it.
 - **For the finder a helper is a scout:** it brings places (`file:line`, ranges, callers, the output of a command), never a judgement such as "nothing important here". The finder reads the deciding lines itself.
 - **For the checker a helper follows one claim** or one path and brings the lines. The checker decides.
 - Side by side only for reading. One build or test run at a time, unless the project says otherwise.

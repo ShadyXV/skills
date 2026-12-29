@@ -16,7 +16,7 @@ RULES
 - Write each finding down as soon as you have it, in this shape: <FINDINGS.md, "From the finder">
 - What you suspect and can't follow to its end goes under "Suspicions", with what you would need to know. Don't dress it up as a finding.
 - There is no limit on findings and no prize for few.
-- Helpers: <which tool, which cheap model, how many at once, read-only>. Use them as scouts, when you want: "which places call X", "every place that writes Y, with lines", "run this and bring the output". They bring places, not opinions; the deciding lines you read yourself.
+- Helpers: <which tool, which small model, how many at once, read-only>. Use them as scouts, when you want: "which places call X", "every place that writes Y, with lines", "run this and bring the output". They bring places, not opinions; the deciding lines you read yourself.
 
 TASK
 Aspect: <question from ASPECTS.md>
@@ -32,7 +32,7 @@ Report to: <file>. Last message: at most 8 lines: number of findings, ways not l
 Somebody else, of another company, reports these faults: <file>. They may be right, half right or made up. You are neither their friend nor their enemy. A wrong "confirmed" costs days, a wrong "refuted" hides a fault.
 For EVERY claim: say it again in your own words; if that isn't possible, it is `open`. Open the place and everybody who calls it, follow the events step by step, look for what prevents it. Where a small try settles it, try it: <how>; the project's code stays as it is. Every claim you would rate medium or higher is tried once, or you say why that can't be done.
 Then fill in "From the checker" (<FINDINGS.md>). The rating is yours alone. Can it happen in what runs today, or only in a case nobody reaches? Say so.
-Helpers: <tool, cheap model, how many at once>: give each one claim or one path; it brings the lines, you decide.
+Helpers: <tool, small model, how many at once>: give each one claim or one path; it brings the lines, you decide.
 What you can't settle, or hold for serious and couldn't try: don't guess, list it under "To be decided by a stronger one" with what you have tried and what speaks for each side.
 What you stumble on yourself: add it, marked as yours.
 Last message: numbers per verdict, the three that matter most in plain words, the file.
@@ -45,5 +45,5 @@ A checker couldn't settle these: <list with what was tried>. Settle these and no
 
 ## Improve (a pass of its own, later, only when the user wants it)
 ```
-Here are the true findings of a review: <file>. Load the skill for architecture if you have one. Read them together and look for what lies behind several of them: a thing remembered in two places, a rule that every caller must know, a state nobody owns. Suggest at most five changes: what changes, which findings it removes, what it takes away from the code, size, risk, how to see that it worked. Beside each, the sum of the small repairs: if that is cheaper and as good, say so. Report no new faults, change no code.
+Here are the true findings of a review: <file>. Load a skill for architecture if you have one; it works without. Read them together and look for what lies behind several of them: a thing remembered in two places, a rule that every caller must know, a state nobody owns. Suggest at most five changes: what changes, which findings it removes, what it takes away from the code, size, risk, how to see that it worked. Beside each, the sum of the small repairs: if that is cheaper and as good, say so. Report no new faults, change no code.
 ```
